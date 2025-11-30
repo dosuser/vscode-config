@@ -1,0 +1,9 @@
+node_modules/
+out/
+.vscode-test/
+*.vsix
+.vscode/
+
+# MCP 설정 파일 (사용자별 설정)
+.vscode/mcp.json
+mcp-settings.json

@@ -1,0 +1,128 @@
+{
+  "name": "copilot-configurator",
+  "displayName": "Copilot Configurator",
+  "description": "One-click GitHub Copilot settings initializer with profiles.",
+  "version": "0.1.0",
+  "publisher": "copilot-tools",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "copilot-configurator",
+          "title": "Copilot Configurator",
+          "icon": "$(copilot)"
+        }
+      ]
+    },
+    "views": {
+      "copilot-configurator": [
+        {
+          "id": "copilotConfiguratorView",
+          "name": "%view.quickActions%"
+        }
+      ]
+    },
+    "commands": [
+      { 
+        "command": "copilotConfigurator.openSettingsUI", 
+        "title": "Open Settings UI (설정 UI 열기)", 
+        "category": "Copilot Configurator",
+        "icon": "$(settings-gear)"
+      },
+      { 
+        "command": "copilotConfigurator.applyProfile", 
+        "title": "Apply Profile (프로필 적용)", 
+        "category": "Copilot Configurator",
+        "icon": "$(symbol-property)"
+      },
+      { 
+        "command": "copilotConfigurator.previewProfile", 
+        "title": "Preview Profile JSON", 
+        "category": "Copilot Configurator",
+        "icon": "$(eye)"
+      },
+      { 
+        "command": "copilotConfigurator.quickEnable", 
+        "title": "Quick Enable (원클릭 활성화)", 
+        "category": "Copilot Configurator",
+        "icon": "$(rocket)"
+      },
+      { 
+        "command": "copilotConfigurator.showCurrentSettings", 
+        "title": "Show Current Settings (현재 설정 보기)", 
+        "category": "Copilot Configurator",
+        "icon": "$(file-code)"
+      },
+      { 
+        "command": "copilotConfigurator.saveCurrentAsProfile", 
+        "title": "Save Current as Profile (현재 설정을 프로필로 저장)", 
+        "category": "Copilot Configurator",
+        "icon": "$(save)"
+      },
+      { 
+        "command": "copilotConfigurator.exportProfile", 
+        "title": "Export Profile (프로필 내보내기)", 
+        "category": "Copilot Configurator",
+        "icon": "$(export)"
+      },
+      { 
+        "command": "copilotConfigurator.importProfile", 
+        "title": "Import Profile (프로필 가져오기)", 
+        "category": "Copilot Configurator",
+        "icon": "$(desktop-download)"
+      },
+      { 
+        "command": "copilotConfigurator.compareProfiles", 
+        "title": "Compare Profiles (프로필 비교)", 
+        "category": "Copilot Configurator",
+        "icon": "$(diff)"
+      },
+      { 
+        "command": "copilotConfigurator.restoreBackup", 
+        "title": "Restore Backup (백업 복원)", 
+        "category": "Copilot Configurator",
+        "icon": "$(history)"
+      },
+      { 
+        "command": "copilotConfigurator.manageMCP", 
+        "title": "Manage MCP Servers (MCP 서버 관리)", 
+        "category": "Copilot Configurator",
+        "icon": "$(server)"
+      },
+      { 
+        "command": "copilotConfigurator.applyFromGuide", 
+        "title": "Apply Settings from Guide (가이드에서 설정 적용)", 
+        "category": "Copilot Configurator",
+        "icon": "$(book)"
+      },
+      { 
+        "command": "copilotConfigurator.testGuide", 
+        "title": "Test Guide Parsing (가이드 파싱 테스트)", 
+        "category": "Copilot Configurator",
+        "icon": "$(beaker)"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/runTest.js",
+    "lint": "echo \"No lint configured\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@types/mocha": "^10.0.0",
+    "@types/glob": "^8.1.0",
+    "@vscode/test-electron": "^2.3.0",
+    "mocha": "^10.2.0",
+    "glob": "^10.3.0",
+    "typescript": "^5.5.0"
+  }
+}
